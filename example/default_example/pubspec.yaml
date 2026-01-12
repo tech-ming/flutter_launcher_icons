@@ -38,6 +38,11 @@ flutter_launcher_icons:
   macos:
     generate: true
     image_path: "assets/images/icon-1024x1024.png"
+  ohos:
+    generate: true
+    image_path: "assets/images/icon-1024x1024.png"
+    adaptive_icon_foreground: "assets/images/icon-foreground-432x432.png"
+    adaptive_icon_background: "#ffffff" # 可以是颜色代码或图片路径
 
 dev_dependencies:
   flutter_test:

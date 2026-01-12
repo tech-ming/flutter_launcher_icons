@@ -56,6 +56,11 @@ flutter_launcher_icons:
   macos:
     generate: true
     image_path: "path/to/image.png"
+  ohos:
+    generate: true
+    image_path: "path/to/image.png"
+    adaptive_icon_foreground: "path/to/foreground.png"
+    adaptive_icon_background: "#hexcode"  # or "path/to/background.png"
 ```
 
 ### 2. Run the package
@@ -141,6 +146,18 @@ foreground of the Android 13+ themed icon. For more information see [Android Ada
 - `macos`: Add MacOS related configs
   - `generate`: Specifies whether to generate icons for MacOS platform or not
   - `image_path`: Path to macos icon.png file
+
+### OpenHarmony
+
+- `ohos`: Add OpenHarmony related configs
+  - `generate`: Specifies whether to generate icons for OpenHarmony platform or not
+  - `image_path`: Path to OpenHarmony icon.png file (will be used as foreground if `adaptive_icon_foreground` is not specified)
+  - `adaptive_icon_foreground`: Path to the foreground image for layered icon (recommended size: 1024x1024)
+  - `adaptive_icon_background`: Background for layered icon. Can be either:
+    - A hex color code (e.g., `"#ffffff"`)
+    - A path to a background image file (e.g., `"assets/images/background.png"`)
+
+*Note: OpenHarmony uses a layered icon system similar to Android's adaptive icons. The foreground and background layers are combined to create the final app icon.*
 
 *Note: iOS icons should [fill the entire image](https://stackoverflow.com/questions/26014461/black-border-on-my-ios-icon) and not contain transparent borders.*
 

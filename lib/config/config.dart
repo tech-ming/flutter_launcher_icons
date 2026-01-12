@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:checked_yaml/checked_yaml.dart' as yaml;
 import 'package:flutter_launcher_icons/config/macos_config.dart';
+import 'package:flutter_launcher_icons/config/ohos_config.dart';
 import 'package:flutter_launcher_icons/config/web_config.dart';
 import 'package:flutter_launcher_icons/config/windows_config.dart';
 import 'package:flutter_launcher_icons/constants.dart' as constants;
@@ -38,6 +39,7 @@ class Config {
     this.webConfig,
     this.windowsConfig,
     this.macOSConfig,
+    this.ohosConfig,
   });
 
   /// Creates [Config] for given [flavor] and [prefixPath]
@@ -173,6 +175,10 @@ class Config {
   @JsonKey(name: 'macos')
   final MacOSConfig? macOSConfig;
 
+  /// OpenHarmony platform config
+  @JsonKey(name: 'ohos')
+  final OhosConfig? ohosConfig;
+
   /// Creates [Config] icons from [json]
   factory Config.fromJson(Map json) => _$ConfigFromJson(json);
 
@@ -193,7 +199,8 @@ class Config {
         android != false ||
         webConfig != null ||
         windowsConfig != null ||
-        macOSConfig != null;
+        macOSConfig != null ||
+        ohosConfig != null;
   }
 
   /// Whether or not configuration for generating Web icons exist
@@ -204,6 +211,9 @@ class Config {
 
   /// Whether or not configuration for generating MacOS icons exists
   bool get hasMacOSConfig => macOSConfig != null;
+
+  /// Whether or not configuration for generating OpenHarmony icons exists
+  bool get hasOhosConfig => ohosConfig != null;
 
   /// Check to see if specified Android config is a string or bool
   /// String - Generate new launcher icon with the string specified

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_launcher_icons/config/config.dart';
 import 'package:flutter_launcher_icons/config/macos_config.dart';
+import 'package:flutter_launcher_icons/config/ohos_config.dart';
 import 'package:flutter_launcher_icons/config/web_config.dart';
 import 'package:flutter_launcher_icons/config/windows_config.dart';
 import 'package:flutter_launcher_icons/logger.dart';
@@ -64,6 +65,9 @@ class IconGeneratorContext {
 
   /// Shortcut for `config.macOSConfig`
   MacOSConfig? get macOSConfig => config.macOSConfig;
+
+  /// Shortcut for `config.ohosConfig`
+  OhosConfig? get ohosConfig => config.ohosConfig;
 }
 
 /// Generates Icon for given platforms

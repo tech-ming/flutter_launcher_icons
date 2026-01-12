@@ -84,6 +84,32 @@ final macOSIconsDirPath =
 /// Relative path to macos contents.json
 final macOSContentsFilePath = path.join(macOSIconsDirPath, 'Contents.json');
 
+// OpenHarmony (OHOS)
+
+/// OpenHarmony 应用 AppScope 目录的相对路径
+final ohosDirPath = path.join('ohos', 'AppScope');
+
+/// OpenHarmony 资源目录的相对路径
+final ohosResourcesDirPath = path.join(ohosDirPath, 'resources', 'base', 'media');
+
+/// OpenHarmony 前景图文件的相对路径
+final ohosForegroundFilePath = path.join(ohosResourcesDirPath, 'foreground.png');
+
+/// OpenHarmony 背景图文件的相对路径
+final ohosBackgroundFilePath = path.join(ohosResourcesDirPath, 'background.png');
+
+/// OpenHarmony 分层图标配置文件的相对路径
+final ohosLayeredImageConfigPath = path.join(ohosResourcesDirPath, 'layered_image.json');
+
+/// OpenHarmony app.json5 配置文件的相对路径
+final ohosAppConfigFilePath = path.join(ohosDirPath, 'app.json5');
+
+/// OpenHarmony entry module.json5 配置文件的相对路径
+final ohosModuleConfigFilePath = path.join('ohos', 'entry', 'src', 'main', 'module.json5');
+
+/// OpenHarmony 图标的标准尺寸（1024x1024）
+const int ohosIconSize = 1024;
+
 const String errorMissingImagePath =
     'Missing "image_path" or "image_path_android" + "image_path_ios" within configuration';
 const String errorMissingPlatform =
